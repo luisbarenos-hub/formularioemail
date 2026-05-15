@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suscripción Café & Cocina</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f2f5; margin: 0; }
+        .form-card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 350px; text-align: center; }
+        h3 { color: #333; margin-bottom: 1rem; }
+        input[type="email"] { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 1rem; }
+        button { width: 100%; padding: 12px; background: #0984e3; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background 0.3s; }
+        button:hover { background: #074b81; }
+        #message { margin-top: 15px; font-size: 0.9rem; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="form-card">
+    <h3>¡Suscríbete!</h3>
+    <p style="color: #666; font-size: 0.9rem;">Recibe las mejores recetas de café</p>
+    
+    <form id="subscribe-form">
+        <input type="email" name="user_email" id="user_email" placeholder="Tu correo electrónico" required>
+        <button type="submit" id="btn-submit">Unirme ahora</button>
+    </form>
+    
+    <div id="message"></div>
+</div>
+
+<script type="text/javascript">   
+   emailjs.init("kv8BkoANUG--vuDy6");
+
+   const btn = document.getElementById('btn-submit');
+   const form = document.getElementById('subscribe-form');
+
+   form.addEventListener('submit', function(event) {
+     event.preventDefault();
+
+     btn.innerText = 'Enviando...';
+     btn.disabled = true;
+
+     // 2. ENVÍO con tu Service ID y Template ID
+     emailjs.sendForm('service_2a17ee6', 'template_n657keb', this)
+      .then(() => {
+        btn.innerText = 'Unirme ahora';
+        btn.disabled = false;
+        document.getElementById('message').innerHTML = "<span style='color: green;'>Estamos felices de contar contigo</span>";
+        form.reset();
+      }, (err) => {
+        btn.innerText = 'Unirme ahora';
+        btn.disabled = false;
+        document.getElementById('message').innerHTML = "<span style='color: red;'>❌ Error al enviar. Intenta de nuevo.</span>";
+        console.error("Detalle del error:", err);
+      });
+   });
+</script>
+
+</body>
+</html>
